@@ -15,7 +15,7 @@ export const site = {
   ).replace(/\/$/, ''),
   appUrl: 'https://levee-brown.vercel.app',
   apkUrl: process.env.NEXT_PUBLIC_APK_URL || '/downloads/levee.apk',
-  email: 'honouroparaoha@gmail.com',
+  email: 'oprahhonourbui@gmail.com',
   locale: 'en_NG',
   language: 'en',
   colors: { ink: '#131713', paper: '#f5f2ea', accent: '#1d4d3a', gold: '#a4712a' },
