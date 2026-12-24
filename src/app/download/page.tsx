@@ -17,6 +17,11 @@ export const metadata: Metadata = buildMetadata({
   keywords: ['Levee APK', 'Levee download', 'Levee Android app', 'Levee app Nigeria'],
 });
 
+const APK_VERSION = '1.4.0';
+const APK_SIZE = '20.6 MB (21,581,252 bytes)';
+const APK_SHA256 = '805adb45a087715cc42b0f3262505618b2934b74bb57f2a9126eb2c8aa4ba627';
+const STORE_URL = 'https://dunes-pathway.vercel.app/store/levee';
+
 const installSteps = [
   { name: 'Download the APK', text: 'Tap the download button on this page to save the Levee Android package.' },
   { name: 'Allow the install', text: 'If Android asks, allow your browser or file manager to install unknown apps for this file only.' },
@@ -43,7 +48,10 @@ export default function DownloadPage() {
               name: site.name,
               operatingSystem: 'Android',
               applicationCategory: 'BusinessApplication',
-              softwareVersion: site.version,
+              softwareVersion: APK_VERSION,
+              fileSize: '21581252',
+              identifier: `sha256:${APK_SHA256}`,
+              downloadUrl: site.apkUrl,
               offers: { '@type': 'Offer', priceCurrency: 'NGN', availability: 'https://schema.org/InStock' },
             },
           }),
@@ -62,10 +70,17 @@ export default function DownloadPage() {
       <section className="section">
         <div className="container two-col">
           <div>
-            <h2>Levee {site.version} for Android</h2>
+            <h2>Levee {APK_VERSION} for Android</h2>
             <p className="muted" style={{ marginTop: '0.8rem' }}>
               Package type: APK · Platform: Android · Price of app: free to install; the business plan is billed monthly in the app.
             </p>
+            {available ? (
+              <p className="small" style={{ marginTop: '0.6rem' }}>
+                Version {APK_VERSION} · Size {APK_SIZE}
+                <br />
+                SHA-256: <code className="mono" style={{ wordBreak: 'break-all' }}>{APK_SHA256}</code>
+              </p>
+            ) : null}
             {available ? (
               <div className="btn-row">
                 <a className="btn" href={href} download={href.endsWith('.apk') ? 'levee.apk' : undefined}>
@@ -102,6 +117,13 @@ export default function DownloadPage() {
             <div className="notice" style={{ marginTop: '1.4rem' }}>
               <strong>Stay safe.</strong> Only install the Levee APK from this page or the official link shared by {site.legalName}. Levee will never ask for your bank password, card PIN or one-time codes. See <Link href="/knowledge/troubleshooting-common-issues">troubleshooting</Link> if the install fails.
             </div>
+            <p className="small" style={{ marginTop: '1.2rem' }}>
+              Levee is also listed on the{' '}
+              <a href={STORE_URL} rel="noopener noreferrer">
+                {site.legalName} App Store
+              </a>
+              . After you install, compare the SHA-256 checksum above with your downloaded file.
+            </p>
             <p className="small" style={{ marginTop: '1.2rem' }}>
               No iOS build is available. The operator console runs in a browser at <a href={site.appUrl} rel="noopener noreferrer">levee-brown.vercel.app</a>.
             </p>
